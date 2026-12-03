@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PS5 Klog Viewer</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <label>Host
+      <input id="host" type="text" placeholder="192.168.1.33" spellcheck="false" />
+    </label>
+    <label>Port
+      <input id="port" type="number" min="1" max="65535" value="3232" />
+    </label>
+    <label class="grow">Log file
+      <div class="file">
+        <input id="logPath" type="text" placeholder="(none - view only)" spellcheck="false" />
+        <button id="browse" type="button">Browse…</button>
+      </div>
+    </label>
+    <button id="connect" class="primary" type="button">Connect</button>
+  </header>
+
+  <div class="bar sub">
+    <span id="status" class="status idle">Idle</span>
+    <span class="spacer"></span>
+    <input id="filter" type="search" placeholder="Filter (display only)" spellcheck="false" />
+    <label class="check"><input id="autoscroll" type="checkbox" checked /> Autoscroll</label>
+    <label class="check"><input id="colors" type="checkbox" checked /> Colors</label>
+    <label class="check"><input id="wrap" type="checkbox" /> Wrap</label>
+    <button id="clear" type="button">Clear</button>
+    <span id="count" class="count">0 lines</span>
+  </div>
+
+  <main id="out" class="out colored"></main>
+</body>
+</html>

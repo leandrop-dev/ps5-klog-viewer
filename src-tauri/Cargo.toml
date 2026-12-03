@@ -1,0 +1,19 @@
+[package]
+name = "ps5-klog-viewer"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/leandrop-dev/ps5-klog-viewer"
+
+[lib]
+name = "ps5_klog_viewer_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["net", "io-util", "time", "sync", "macros"] }
